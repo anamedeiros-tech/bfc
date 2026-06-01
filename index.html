@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lions Car Club - Ecossistema de Performance G30</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&family=Montserrat:wght@800&display=swap');
+        
+        :root {
+            --gold-primary: #C5A059;
+            --gold-light: #F2D091;
+            --dark-bg: #0c0c0e;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #0c0c0e;
+            background-image: linear-gradient(rgba(12, 12, 14, 0.94), rgba(12, 12, 14, 0.94)), url('https://raw.githubusercontent.com/anamedeiros-tech/logolions/gideão/Captura%20de%20tela%202026-04-30%20133104.png');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: #e4e4e7;
+        }
+
+        .font-brand { font-family: 'Orbitron', sans-serif; }
+        .font-data { font-family: 'Montserrat', sans-serif; }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #F2D091 100%);
+        }
+
+        .card-meeting {
+            @apply bg-zinc-900/80 backdrop-blur-md border border-zinc-800 rounded-2xl p-6 transition-all hover:border-[#C5A059]/50;
+        }
+
+        .pillar-active {
+            @apply px-3 py-2 rounded-xl text-[10px] font-brand font-bold border border-[#C5A059] text-[#F2D091] bg-[#C5A059]/10 shadow-[0_0_15px_rgba(197,160,89,0.1)];
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0c0c0e; }
+        ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Cabeçalho -->
+    <header class="bg-zinc-950 text-white py-8 shadow-2xl border-b-4 border-[#C5A059] relative overflow-hidden">
+        <div class="absolute right-0 top-0 opacity-10 translate-x-1/4 -translate-y-1/4">
+             <img src="https://raw.githubusercontent.com/anamedeiros-tech/logolions/gideão/Captura%20de%20tela%202026-04-30%20133104.png" alt="Lion Logo Background" class="w-96">
+        </div>
+        
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center relative z-10">
+            <div class="flex items-center space-x-6">
+                <img src="https://raw.githubusercontent.com/anamedeiros-tech/logolions/gideão/Captura%20de%20tela%202026-04-30%20133104.png" alt="Lions Car Club Logo" class="h-20 w-20 object-contain border-2 border-[#C5A059] rounded-lg p-1 bg-zinc-900">
+                <div>
+                    <h1 class="text-3xl font-brand font-bold tracking-widest text-[#F2D091]">LIONS CAR CLUB</h1>
+                    <p class="text-zinc-100 text-[10px] font-brand tracking-[0.2em] mt-1 uppercase flex items-center">
+                        <i data-lucide="map-pin" class="w-3 h-3 mr-2 text-[#C5A059]"></i>
+                        <span class="border-b border-[#C5A059]/50 pb-0.5 text-white uppercase tracking-wider">BFC VEÍCULOS</span>
+                    </p>
+                    <p class="text-zinc-400 text-sm uppercase tracking-widest font-semibold mt-3">Cultura de Performance • Consultoria G30</p>
+                </div>
+            </div>
+            <div class="mt-6 md:mt-0 text-right bg-zinc-900/50 p-4 rounded-lg border border-zinc-800">
+                <p class="text-xs text-zinc-500 uppercase font-bold tracking-tighter">Gestão e Liderança</p>
+                <p class="text-md font-brand text-white uppercase tracking-wider">FABRICIO</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sistema de Abas Navegáveis -->
+    <div class="container mx-auto px-4 mt-6">
+        <div class="flex border-b border-zinc-800 space-x-4">
+            <button id="btn-tab-comercial" onclick="switchTab('comercial')" class="py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-[#C5A059] text-[#F2D091] transition-all focus:outline-none">
+                Painel Comercial & Metas
+            </button>
+            <button id="btn-tab-estrategico" onclick="switchTab('estrategico')" class="py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-transparent text-zinc-400 hover:text-white transition-all focus:outline-none flex items-center">
+                <i data-lucide="send" class="w-4 h-4 mr-2 text-[#C5A059]"></i>
+                Resumo Estratégico
+            </button>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-4 mt-8">
+
+        <!-- ABA 1: PAINEL COMERCIAL & METAS -->
+        <div id="tab-comercial" class="space-y-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 01. Gestão do Negócio -->
+                <div class="card-meeting lg:col-span-2">
+                    <div class="flex items-center mb-6 space-x-2">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-[#C5A059]"></i>
+                        <h2 class="font-brand text-sm font-bold uppercase tracking-wider">01. Gestão: Diagnóstico e Fluxo Comercial (BFC)</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center p-4 bg-black/40 rounded-xl border border-zinc-800 flex flex-col justify-center">
+                            <p class="text-[10px] text-zinc-500 uppercase font-bold mb-1 tracking-widest">Entrega Real (Maio)</p>
+                            <span class="text-4xl font-data font-extrabold text-[#F2D091]">16</span>
+                            <p class="text-[8px] text-zinc-500 mt-1 uppercase font-bold">Unidades Vendidas</p>
+                        </div>
+                        <div class="text-center p-4 bg-black/40 rounded-xl border border-zinc-800 flex flex-col justify-center">
+                            <p class="text-[10px] text-zinc-500 uppercase font-bold mb-1 tracking-widest">Estado dos Anúncios</p>
+                            <span class="text-xl font-brand font-bold text-red-500 uppercase">SUSPENSOS</span>
+                            <p class="text-[8px] text-zinc-400 mt-1 uppercase font-bold">Pausa de +15 dias por equipa reduzida</p>
+                        </div>
+                        <div class="text-center p-4 bg-black/40 rounded-xl border border-zinc-800 flex flex-col justify-center">
+                            <p class="text-[10px] text-zinc-500 uppercase font-bold mb-1 tracking-widest">Equipa Atual</p>
+                            <span class="text-lg font-brand font-bold text-emerald-500 uppercase">1 Vendedor</span>
+                            <p class="text-[8px] text-zinc-500 mt-1 uppercase font-bold">Evandro (Domina MAPA)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagnóstico de Disrupções -->
+                <div class="card-meeting border-[#C5A059]/30 bg-[#C5A059]/5">
+                    <div class="flex items-center mb-4 space-x-2">
+                        <i data-lucide="microscope" class="w-5 h-5 text-[#F2D091]"></i>
+                        <h2 class="font-brand text-xs font-bold uppercase tracking-wider text-[#F2D091]">Diagnóstico de Processos</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-2.5 bg-black/40 rounded-lg border border-zinc-800">
+                            <p class="text-[9px] text-[#C5A059] font-bold uppercase mb-1">Gargalo de Equipa e Sobrecarga</p>
+                            <p class="text-[10px] text-zinc-300 leading-snug italic">A falta de mão de obra comercial limita o atendimento e impediu a atracção via anúncios. Foco total em contratação imediata.</p>
+                        </div>
+                        <div class="p-2.5 bg-black/40 rounded-lg border border-zinc-800">
+                            <p class="text-[9px] text-[#C5A059] font-bold uppercase mb-1">Estruturação de Dados do Funil</p>
+                            <p class="text-[10px] text-zinc-300 leading-snug italic">Ausência de registos sistemáticos de leads, agendamentos e visitas no CRM Revenda Mais. Necessário rigor na base de dados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02. Alavancas de Conversão G30 -->
+            <div class="card-meeting border-[#C5A059]/40 bg-zinc-950/80">
+                <div class="flex items-center mb-6 space-x-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-[#C5A059]"></i>
+                    <h2 class="font-brand text-sm font-bold uppercase tracking-wider text-[#C5A059]">02. Alavancas de Conversão G30</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Varal de Dinheiro e Gincanas -->
+                    <div class="space-y-4">
+                        <h3 class="text-xs font-brand font-bold text-white uppercase flex items-center">
+                            <span class="w-2 h-2 bg-emerald-500 rounded-full mr-2"></span> Gamificação Comercial: Varal de Dinheiro
+                        </h3>
+                        <p class="text-[11px] text-zinc-400 leading-relaxed mb-2">
+                            Alavanque o foco da equipa de vendas em agendamentos activos através do reconhecimento visual e financeiro imediato (valores editáveis):
+                        </p>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="p-2 bg-zinc-900 border border-zinc-800 rounded">
+                                <p class="text-[8px] text-zinc-500 uppercase tracking-tighter">Agendamento</p>
+                                <input type="text" value="R$ 20,00" class="bg-transparent text-center font-brand font-bold text-emerald-500 w-full focus:outline-none border-b border-dashed border-zinc-700 focus:border-[#C5A059] mt-1 text-xs">
+                            </div>
+                            <div class="p-2 bg-zinc-900 border border-zinc-800 rounded">
+                                <p class="text-[8px] text-zinc-500 uppercase tracking-tighter">Visita Física</p>
+                                <input type="text" value="R$ 50,00" class="bg-transparent text-center font-brand font-bold text-emerald-500 w-full focus:outline-none border-b border-dashed border-zinc-700 focus:border-[#C5A059] mt-1 text-xs">
+                            </div>
+                            <div class="p-2 bg-zinc-900 border border-zinc-800 rounded">
+                                <p class="text-[8px] text-zinc-500 uppercase tracking-tighter">Venda Fechada</p>
+                                <input type="text" value="R$ 150,00" class="bg-transparent text-center font-brand font-bold text-emerald-500 w-full focus:outline-none border-b border-dashed border-zinc-700 focus:border-[#C5A059] mt-1 text-xs">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Estruturação de Equipe -->
+                    <div class="space-y-4">
+                        <h3 class="text-xs font-brand font-bold text-white uppercase flex items-center">
+                            <span class="w-2 h-2 bg-[#C5A059] rounded-full mr-2"></span> Alavanca de Contratação e Delegação
+                        </h3>
+                        <ul class="space-y-2 text-[11px] text-zinc-300">
+                            <li class="flex items-start bg-zinc-900 p-2.5 rounded border border-zinc-800">
+                                <i data-lucide="users" class="w-4 h-4 mr-2 text-[#C5A059] mt-0.5"></i>
+                                <div>
+                                    <strong class="text-white">Delegação Administrativa (Angela):</strong> Registar o e-mail de Angela no portal para delegar tarefas de contratação, triagem de currículos e apoio administrativo ao RH.
+                                </div>
+                            </li>
+                            <li class="flex items-start bg-zinc-900 p-2.5 rounded border border-zinc-800">
+                                <i data-lucide="fingerprint" class="w-4 h-4 mr-2 text-[#C5A059] mt-0.5"></i>
+                                <div>
+                                    <strong class="text-white">Análise de Perfil DISC:</strong> Utilizar o mapeamento de perfil de candidatos (Dominância, Influência, Estabilidade e Conformidade) para contratações mais assertivas e retenção de talentos.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03. Missões & 04. Alavanca Tecnológica G30i -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Missões de Ataque -->
+                <div class="card-meeting">
+                    <div class="flex items-center mb-6 space-x-2">
+                        <i data-lucide="target" class="w-5 h-5 text-[#C5A059]"></i>
+                        <h2 class="font-brand text-sm font-bold uppercase tracking-wider">03. Missões de Ataque (Imediato)</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-zinc-800/20 rounded-xl border-l-2 border-[#C5A059]">
+                            <span class="w-8 font-brand text-[#C5A059] text-xs font-bold">M1</span>
+                            <p class="text-xs font-semibold uppercase tracking-tight text-zinc-300">Estruturação de RH: Registar Angela (G30) e enviar dados dos candidatos para realização do teste de perfil DISC</p>
+                        </div>
+                        <div class="flex items-center p-3 bg-zinc-800/20 rounded-xl border-l-2 border-[#C5A059]">
+                            <span class="w-8 font-brand text-[#C5A059] text-xs font-bold">M2</span>
+                            <p class="text-xs font-semibold uppercase tracking-tight text-zinc-300">Nova Plataforma G30i: Concluir o registo de conta na plataforma G30i e notificar a Carol para libertação do acesso</p>
+                        </div>
+                        <div class="flex items-center p-3 bg-zinc-800/20 rounded-xl border-l-2 border-[#C5A059]">
+                            <span class="w-8 font-brand text-[#C5A059] text-xs font-bold">M3</span>
+                            <p class="text-xs font-semibold uppercase tracking-tight text-zinc-300">Fidelização no CRM: Iniciar o registo rigoroso e sistemático de leads, agendamentos e visitas no Revenda Mais</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alavanca Tecnológica G30i -->
+                <div class="card-meeting border-emerald-900/30">
+                    <div class="flex items-center mb-4 space-x-2 text-emerald-500">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                        <h2 class="font-brand text-sm font-bold uppercase tracking-wider">04. Plataforma G30i e Pré-Atendimento</h2>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-500/20 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center">
+                                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse mr-2"></span> Transição Tecnológica
+                            </span>
+                            <span class="text-[10px] font-brand bg-emerald-900/50 px-2 py-0.5 rounded border border-emerald-500/40 text-emerald-300">Isenção Leadway Activa</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 italic leading-relaxed">
+                            "A nova plataforma G30i servirá para campanhas e capacitação comercial."
+                        </p>
+                        
+                        <div class="p-3 bg-black/40 rounded border border-emerald-500/30 space-y-2">
+                            <span class="text-[11px] text-[#F2D091] font-bold uppercase tracking-tight flex items-center">
+                                <i data-lucide="message-square-text" class="w-4 h-4 mr-2"></i>
+                                IA de Atendimento em Modelagem
+                            </span>
+                            <p class="text-[10px] text-zinc-400 leading-snug">
+                                Modelando o fluxo da inteligência artificial para um pré-atendimento simples e directo. O objectivo é desafogar o operacional e redefinir a activação dos anúncios patrocinados.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 05. Metas & 06. Cronograma -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Planejamento de Metas -->
+                <div class="card-meeting border-[#C5A059]/40 bg-zinc-950">
+                    <div class="flex items-center mb-6 space-x-2">
+                        <i data-lucide="flag" class="w-5 h-5 text-[#C5A059]"></i>
+                        <h2 class="font-brand text-sm font-bold uppercase tracking-wider text-[#C5A059]">05. Histórico e Metas de Entrega (2026)</h2>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 text-center pt-2">
+                        <div class="p-2 bg-zinc-900 border border-zinc-800 rounded">
+                            <p class="text-[8px] text-zinc-500 uppercase font-bold">Março</p>
+                            <span class="text-xl font-data font-bold text-white">23</span>
+                        </div>
+                        <div class="p-2 bg-zinc-900 border border-zinc-800 rounded">
+                            <p class="text-[8px] text-zinc-500 uppercase font-bold">Abril</p>
+                            <span class="text-xl font-data font-bold text-red-500">12</span>
+                        </div>
+                        <div class="p-2 bg-zinc-900 border border-zinc-800 rounded">
+                            <p class="text-[8px] text-zinc-500 uppercase font-bold">Maio</p>
+                            <span class="text-xl font-data font-bold text-[#F2D091]">16</span>
+                        </div>
+                        <div class="p-2 bg-emerald-950/20 border border-emerald-500/30 rounded">
+                            <p class="text-[8px] text-emerald-500 uppercase font-bold">Melhor Mês</p>
+                            <span class="text-xl font-data font-bold text-emerald-400">23</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cronograma -->
+                <div class="card-meeting border-[#C5A059]/20 bg-zinc-950/60">
+                    <div class="flex items-center mb-4 space-x-2">
+                        <i data-lucide="calendar-range" class="w-5 h-5 text-[#F2D091]"></i>
+                        <h2 class="font-brand text-sm font-bold uppercase tracking-wider text-[#F2D091]">06. Cronograma de Acções e Treinamentos</h2>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-[11px] py-2 border-b border-zinc-800/50">
+                            <span class="text-zinc-300 font-bold uppercase italic tracking-tight">Capacitação G30: Angela (Admin/RH)</span>
+                            <span class="text-[#C5A059] font-brand uppercase text-[10px]">Libertação de Acesso</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[11px] py-2 border-b border-zinc-800/50">
+                            <span class="text-zinc-300 font-bold uppercase italic tracking-tight">Treinamento Método MAPA (Novos Contratados)</span>
+                            <span class="text-[#C5A059] font-brand uppercase text-[10px]">Pós contratação</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[11px] py-2">
+                            <span class="text-zinc-300 font-bold uppercase italic tracking-tight">Estudo Coletivo G30: Mentoria Google & Pitstop</span>
+                            <span class="text-emerald-500 font-brand uppercase text-[10px]">Durante a Semana</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ABA 2: RESUMO ESTRATÉGICO -->
+        <div id="tab-estrategico" class="space-y-8 hidden">
+            
+            <!-- WhatsApp Copy Card -->
+            <div class="card-meeting border-[#C5A059]/40 bg-zinc-950/80">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="message-square-share" class="w-5 h-5 text-[#C5A059]"></i>
+                        <div>
+                            <h2 class="font-brand text-sm font-bold uppercase tracking-wider text-[#C5A059]">Cópia para WhatsApp da Equipa</h2>
+                            <p class="text-[10px] text-zinc-500 mt-0.5">Clique no botão para copiar o direccionamento comercial</p>
+                        </div>
+                    </div>
+                    <button onclick="copyWhatsAppText()" class="px-4 py-2 rounded-xl bg-[#C5A059] text-black font-brand text-[10px] font-bold uppercase tracking-wider hover:bg-[#F2D091] transition-all flex items-center shadow-lg">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 mr-2"></i> Copiar Mensagem
+                    </button>
+                </div>
+
+                <div class="p-6 bg-black/60 border border-zinc-800 rounded-xl relative overflow-hidden">
+                    <div id="whatsapp-template-text" class="text-zinc-300 text-xs md:text-sm leading-relaxed whitespace-pre-wrap font-sans">
+<strong>Assunto: Plano de Acção BFC - Otimização de Funil e Retomada de Escala! 🚀</strong>
+
+Time BFC, fechamos maio com 16 vendas, mostrando nossa capacidade de entrega mesmo operando com equipa reduzida. No entanto, para escalarmos as nossas metas de forma consistente e darmos vazão segura ao nosso tráfego, iniciaremos a padronização dos nossos processos e as regras de ouro a partir de hoje:
+
+1️⃣ <strong>Processo de Contratação e RH (Delegação Angela):</strong> Para desafogarmos a direcção, delegaremos as rotinas de recrutamento e triagem de currículos para a nossa assistente administrativa Angela. Ela terá acesso total aos manuais de retenção e contratação na plataforma G30. Todos os candidatos em potencial realizarão o teste de mapeamento de perfil DISC antes da contratação.
+
+2️⃣ <strong>Fidelidade ao CRM é Lei:</strong> Começaremos a registar com rigor absoluto 100% dos leads, ligações de prospecção, agendamentos e visitas presenciais no sistema Revenda Mais. Sem dados estruturados de funil comercial no CRM, não há previsibilidade.
+
+3️⃣ <strong>Triagem com IA de Atendimento:</strong> Estamos modelando o fluxo da nossa inteligência artificial para realizar um pré-atendimento simples e directo. Isso optimizará o tempo de resposta da equipa e nos permitirá reativar as campanhas de anúncios patrocinados, suspensas nos últimos 15 dias.
+
+4️⃣ <strong>Treinamento Contínuo:</strong> O nosso consultor Evandro já domina o método MAPA, e os novos vendedores contratados passarão por treino imediato.</div>
+                </div>
+            </div>
+
+            <!-- Gincanas de Engajamento -->
+            <div class="card-meeting">
+                <div class="flex items-center mb-6 space-x-2">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-[#C5A059]"></i>
+                    <h2 class="font-brand text-sm font-bold uppercase tracking-wider">Gincanas de Engajamento do Time (Campanhas de Prospecção)</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-5 bg-black/40 border border-zinc-800 rounded-xl space-y-4">
+                        <div class="flex items-center space-x-2 text-[#C5A059]">
+                            <i data-lucide="video" class="w-4 h-4"></i>
+                            <h4 class="font-brand text-xs font-bold uppercase text-white">Vídeo Criativo de Estoque</h4>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 italic">"O consultor ou dupla que produzir o Reel orgânico com mais visualizações ganha:"</p>
+                        <input type="text" placeholder="Ex: Folga de sábado, PIX de R$ 100..." class="bg-transparent border-b border-dashed border-zinc-700 text-xs font-bold text-emerald-500 w-full focus:outline-none">
+                    </div>
+
+                    <div class="p-5 bg-black/40 border border-zinc-800 rounded-xl space-y-4">
+                        <div class="flex items-center space-x-2 text-[#C5A059]">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <h4 class="font-brand text-xs font-bold uppercase text-white">Agendamento Expresso</h4>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 italic">"Quem conseguir o primeiro agendamento de visita física qualificada no Revenda Mais hoje ganha:"</p>
+                        <input type="text" placeholder="Ex: Vale-Combustível, Almoço pago..." class="bg-transparent border-b border-dashed border-zinc-700 text-xs font-bold text-emerald-500 w-full focus:outline-none">
+                    </div>
+
+                    <div class="p-5 bg-black/40 border border-zinc-800 rounded-xl space-y-4">
+                        <div class="flex items-center space-x-2 text-[#C5A059]">
+                            <i data-lucide="star" class="w-4 h-4"></i>
+                            <h4 class="font-brand text-xs font-bold uppercase text-white">Indicação Premiada</h4>
+                            </div>
+                        <p class="text-[11px] text-zinc-400 italic">"Quem concretizar a primeira venda originada do Plano de Indicação do cliente ganha:"</p>
+                        <input type="text" placeholder="Ex: Comissão em dobro, Brinde especial..." class="bg-transparent border-b border-dashed border-zinc-700 text-xs font-bold text-emerald-500 w-full focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-[#C5A059] text-black font-semibold text-xs px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 opacity-0 pointer-events-none transform translate-y-2 flex items-center z-50">
+        <i data-lucide="check-circle" class="w-4 h-4 mr-2"></i>
+        <span>Texto copiado com sucesso!</span>
+    </div>
+
+    <footer class="mt-16 text-center opacity-30">
+        <p class="text-[8px] font-brand tracking-[0.6em] uppercase">BFC Veículos • Ecossistema de Performance G30 • 2026</p>
+    </footer>
+
+    <script {CSP-Guardrail-Placeholder}>
+        lucide.createIcons();
+
+        function switchTab(tabId) {
+            const tabComercial = document.getElementById('tab-comercial');
+            const tabEstrategico = document.getElementById('tab-estrategico');
+            const btnComercial = document.getElementById('btn-tab-comercial');
+            const btnEstrategico = document.getElementById('btn-tab-estrategico');
+
+            if (tabId === 'comercial') {
+                tabComercial.classList.remove('hidden');
+                tabEstrategico.classList.add('hidden');
+                btnComercial.className = "py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-[#C5A059] text-[#F2D091] transition-all focus:outline-none";
+                btnEstrategico.className = "py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-transparent text-zinc-400 hover:text-white transition-all focus:outline-none flex items-center";
+            } else {
+                tabComercial.classList.add('hidden');
+                tabEstrategico.classList.remove('hidden');
+                btnComercial.className = "py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-transparent text-zinc-400 hover:text-white transition-all focus:outline-none";
+                btnEstrategico.className = "py-3 px-6 text-sm font-brand font-bold uppercase tracking-wider border-b-2 border-[#C5A059] text-[#F2D091] transition-all focus:outline-none flex items-center";
+            }
+        }
+
+        function copyWhatsAppText() {
+            const textToCopy = document.getElementById('whatsapp-template-text').innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0', 'translate-y-2');
+                toast.classList.add('opacity-100', 'translate-y-0');
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 3000);
+            });
+        }
+    </script>
+</body>
+</html>
